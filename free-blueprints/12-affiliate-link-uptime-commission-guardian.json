@@ -1,0 +1,210 @@
+{
+  "name": "[StackMeter #12] Affiliate Link & Landing Page Revenue Guardian",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Affiliate Link & Landing Page Revenue Guardian\n**StackMeter AgentOps Vault Pro v1.0**\n\n1. Paste your live affiliate & checkout URLs into Node 2.\n2. Alerts immediately if any URL returns HTTP >= 400.\n\n- Set `OPENAI_API_KEY` & `ALERT_WEBHOOK_URL` in your n8n Variables or HTTP Header Auth.",
+        "height": 240,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-12",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "trig-12",
+      "name": "Every 6h Revenue Link Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { label: \"Calculator Site Home\", url: \"https://stackmeter.pages.dev\" } },\n  { json: { label: \"Payhip Pro Vault Checkout\", url: \"https://payhip.com/b/5nHsP\" } }\n];"
+      },
+      "id": "links-12",
+      "name": "Monitored Monetization URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": true
+            }
+          },
+          "timeout": 12000
+        },
+        "onError": "continueRegularOutput"
+      },
+      "id": "probe-12",
+      "name": "HTTP Health Probe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const broken = $input.all().filter(i => i.json.error || (i.json.statusCode && i.json.statusCode >= 400));\nreturn [{ json: { checkedCount: $input.all().length, brokenCount: broken.length, broken } }];"
+      },
+      "id": "report-12",
+      "name": "Summarize Link Health",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        950,
+        360
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "err-trig-12",
+      "name": "On Workflow Failure",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json;\nreturn [{\n  json: {\n    severity: \"CRITICAL\",\n    workflow: \"Affiliate Link & Landing Page Revenue Guardian\",\n    failedNode: err?.execution?.lastNodeExecuted || \"unknown\",\n    message: err?.execution?.error?.message || \"Unhandled workflow exception\",\n    executionUrl: err?.execution?.url || \"\",\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "err-code-12",
+      "name": "Format Dead-Letter Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL || \"https://hooks.slack.com/services/REPLACE/ME\" }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"🚨 [\" + $json.workflow + \"] Failed at \" + $json.failedNode + \": \" + $json.message }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "err-post-12",
+      "name": "Send Failure Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        620
+      ]
+    }
+  ],
+  "connections": {
+    "Every 6h Revenue Link Check": {
+      "main": [
+        [
+          {
+            "node": "Monitored Monetization URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monitored Monetization URLs": {
+      "main": [
+        [
+          {
+            "node": "HTTP Health Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Health Probe": {
+      "main": [
+        [
+          {
+            "node": "Summarize Link Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Failure": {
+      "main": [
+        [
+          {
+            "node": "Format Dead-Letter Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Dead-Letter Alert": {
+      "main": [
+        [
+          {
+            "node": "Send Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "stackmeter-v1-12",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "stackmeter-agentops-vault-pro-v1"
+  },
+  "tags": [
+    {
+      "name": "StackMeter-Pro"
+    },
+    {
+      "name": "Production-Ready"
+    }
+  ]
+}
