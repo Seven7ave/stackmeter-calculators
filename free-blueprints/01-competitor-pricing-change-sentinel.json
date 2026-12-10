@@ -1,0 +1,274 @@
+{
+  "name": "[StackMeter #01] Competitor Pricing & Plan Diff Sentinel",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Competitor Pricing & Plan Diff Sentinel\n**StackMeter AgentOps Vault Pro v1.0**\n\n1. Edit **Target Competitor URLs** array in Node 2.\n2. Configure `OPENAI_API_KEY` & `ALERT_WEBHOOK_URL` env vars.\n3. Runs daily at 08:00 UTC.\n\n- Set `OPENAI_API_KEY` & `ALERT_WEBHOOK_URL` in your n8n Variables or HTTP Header Auth.",
+        "height": 240,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-01",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "trig-01",
+      "name": "Daily 24h Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { competitor: \"CompetitorA\", url: \"https://example.com/pricing\" } },\n  { json: { competitor: \"CompetitorB\", url: \"https://n8n.io/pricing/\" } }\n];"
+      },
+      "id": "seed-01",
+      "name": "Target Competitor URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        430,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "fetch-01",
+      "name": "Fetch Pricing HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nreturn $input.all().map(item => {\n  const html = String(item.json.data || item.json.body || '');\n  const cleanText = html\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .slice(0, 12000);\n  const digest = crypto.createHash('sha256').update(cleanText).digest('hex').slice(0, 16);\n  return { json: { ...item.json, cleanText, digest, checkedAt: new Date().toISOString() } };\n});"
+      },
+      "id": "clean-01",
+      "name": "Strip HTML & Hash Pricing Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        890,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: \"gpt-4o-mini\",\n  temperature: 0.1,\n  messages: [\n    { role: \"system\", content: \"Extract a concise JSON list of plan names, monthly USD prices, annual discounts, and key quota limits from this pricing page text.\" },\n    { role: \"user\", content: $json.cleanText }\n  ]\n}) }}"
+      },
+      "id": "llm-01",
+      "name": "Extract Structured Pricing Tiers (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1130,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL || \"https://hooks.slack.com/services/REPLACE/ME\" }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"📊 Competitor Pricing Snapshot Updated:\\n\" + ($json.choices?.[0]?.message?.content || \"No output\") }) }}"
+      },
+      "id": "notify-01",
+      "name": "Post Pricing Digest to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1370,
+        360
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "err-trig-01",
+      "name": "On Workflow Failure",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json;\nreturn [{\n  json: {\n    severity: \"CRITICAL\",\n    workflow: \"Competitor Pricing & Plan Diff Sentinel\",\n    failedNode: err?.execution?.lastNodeExecuted || \"unknown\",\n    message: err?.execution?.error?.message || \"Unhandled workflow exception\",\n    executionUrl: err?.execution?.url || \"\",\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "err-code-01",
+      "name": "Format Dead-Letter Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL || \"https://hooks.slack.com/services/REPLACE/ME\" }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"🚨 [\" + $json.workflow + \"] Failed at \" + $json.failedNode + \": \" + $json.message }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "err-post-01",
+      "name": "Send Failure Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        620
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 24h Schedule": {
+      "main": [
+        [
+          {
+            "node": "Target Competitor URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Target Competitor URLs": {
+      "main": [
+        [
+          {
+            "node": "Fetch Pricing HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Pricing HTML": {
+      "main": [
+        [
+          {
+            "node": "Strip HTML & Hash Pricing Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strip HTML & Hash Pricing Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Extract Structured Pricing Tiers (LLM)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Structured Pricing Tiers (LLM)": {
+      "main": [
+        [
+          {
+            "node": "Post Pricing Digest to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Failure": {
+      "main": [
+        [
+          {
+            "node": "Format Dead-Letter Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Dead-Letter Alert": {
+      "main": [
+        [
+          {
+            "node": "Send Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "stackmeter-v1-01",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "stackmeter-agentops-vault-pro-v1"
+  },
+  "tags": [
+    {
+      "name": "StackMeter-Pro"
+    },
+    {
+      "name": "Production-Ready"
+    }
+  ]
+}
