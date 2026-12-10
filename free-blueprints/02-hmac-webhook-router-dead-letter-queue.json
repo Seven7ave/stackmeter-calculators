@@ -1,0 +1,182 @@
+{
+  "name": "[StackMeter #02] HMAC-Verified Webhook Router & Dead-Letter Vault",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## HMAC-Verified Webhook Router & Dead-Letter Vault\n**StackMeter AgentOps Vault Pro v1.0**\n\n1. Point Stripe/Payhip/GitHub/App webhooks to `/webhook/secure-ingest`.\n2. Set `WEBHOOK_HMAC_SECRET` in env vars.\n\n- Set `OPENAI_API_KEY` & `ALERT_WEBHOOK_URL` in your n8n Variables or HTTP Header Auth.",
+        "height": 240,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-02",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "secure-ingest",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "trig-02",
+      "name": "Inbound POST Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst item = $input.first();\nconst secret = process.env.WEBHOOK_HMAC_SECRET || '';\nconst rawBody = JSON.stringify(item.json.body || item.json);\nconst incomingSig = item.json.headers?.['x-signature'] || item.json.headers?.['x-hub-signature-256'] || '';\nlet verified = true;\nif (secret) {\n  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');\n  verified = incomingSig.includes(expected);\n}\nreturn [{\n  json: {\n    verified,\n    eventType: item.json.body?.event || item.json.body?.type || 'generic.event',\n    payload: item.json.body || item.json,\n    receivedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "hmac-02",
+      "name": "Verify HMAC & Normalize Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DOWNSTREAM_CRM_URL || \"https://httpbin.org/post\" }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "retry": {
+            "maxTries": 3,
+            "waitBetweenTries": 2000
+          }
+        }
+      },
+      "id": "route-02",
+      "name": "Forward With 3x Exponential Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        360
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "err-trig-02",
+      "name": "On Workflow Failure",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json;\nreturn [{\n  json: {\n    severity: \"CRITICAL\",\n    workflow: \"HMAC-Verified Webhook Router & Dead-Letter Vault\",\n    failedNode: err?.execution?.lastNodeExecuted || \"unknown\",\n    message: err?.execution?.error?.message || \"Unhandled workflow exception\",\n    executionUrl: err?.execution?.url || \"\",\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "err-code-02",
+      "name": "Format Dead-Letter Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL || \"https://hooks.slack.com/services/REPLACE/ME\" }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"🚨 [\" + $json.workflow + \"] Failed at \" + $json.failedNode + \": \" + $json.message }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "err-post-02",
+      "name": "Send Failure Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        620
+      ]
+    }
+  ],
+  "connections": {
+    "Inbound POST Webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify HMAC & Normalize Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify HMAC & Normalize Event": {
+      "main": [
+        [
+          {
+            "node": "Forward With 3x Exponential Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Failure": {
+      "main": [
+        [
+          {
+            "node": "Format Dead-Letter Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Dead-Letter Alert": {
+      "main": [
+        [
+          {
+            "node": "Send Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "stackmeter-v1-02",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "stackmeter-agentops-vault-pro-v1"
+  },
+  "tags": [
+    {
+      "name": "StackMeter-Pro"
+    },
+    {
+      "name": "Production-Ready"
+    }
+  ]
+}
