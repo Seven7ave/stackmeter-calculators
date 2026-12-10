@@ -1,0 +1,513 @@
+{
+  "lastVerified": "2026-12",
+  "categories": [
+    {
+      "id": "automation",
+      "name": "Workflow & AI Agent Automation",
+      "shortName": "Automation",
+      "primaryUnit": "Monthly Tasks / Operations",
+      "unitLabel": "tasks/mo",
+      "sliderMin": 1000,
+      "sliderMax": 250000,
+      "sliderStep": 1000,
+      "sliderDefault": 25000,
+      "secondaryUnit": "Team Seats",
+      "secondaryMin": 1,
+      "secondaryMax": 15,
+      "secondaryDefault": 2,
+      "vaultPitch": "Migrating off expensive per-task SaaS? Import our 12 production-ready n8n & AI Agent blueprints (with error handling, retries & Slack/Notion alerts) in 5 minutes.",
+      "tools": [
+        {
+          "id": "n8n-self-hosted",
+          "name": "n8n Self-Hosted (Hostinger VPS)",
+          "affiliateKey": "hostinger",
+          "badge": "Lowest Cost Winner",
+          "billingNote": "Flat KVM VPS cost — unlimited workflows & executions",
+          "annualDiscount": 0.2,
+          "seatCost": 0,
+          "includedSeats": 99,
+          "tiers": [
+            { "name": "KVM 1 VPS (Up to 50k runs)", "maxUnits": 50000, "monthlyUsd": 5.99, "overagePer1k": 0 },
+            { "name": "KVM 2 VPS (Up to 200k runs)", "maxUnits": 200000, "monthlyUsd": 8.99, "overagePer1k": 0 },
+            { "name": "KVM 4 VPS (500k+ runs)", "maxUnits": 1000000, "monthlyUsd": 15.99, "overagePer1k": 0 }
+          ],
+          "pros": ["Zero per-task overage fees", "Full data privacy & custom npm/Python nodes", "1-click Docker template on Hostinger"],
+          "cons": ["Requires basic VPS updates (automated via Docker watchtower)"]
+        },
+        {
+          "id": "zapier",
+          "name": "Zapier",
+          "affiliateKey": null,
+          "badge": "Largest App Ecosystem",
+          "billingNote": "Charged per successful action task (multi-step Zaps burn multiple tasks)",
+          "annualDiscount": 0.33,
+          "seatCost": 0,
+          "includedSeats": 1,
+          "teamTierMinMonthly": 103.5,
+          "tiers": [
+            { "name": "Free (100 tasks)", "maxUnits": 100, "monthlyUsd": 0, "overagePer1k": 0 },
+            { "name": "Professional (2,000 tasks)", "maxUnits": 2000, "monthlyUsd": 73.5, "overagePer1k": 38 },
+            { "name": "Professional (10,000 tasks)", "maxUnits": 10000, "monthlyUsd": 193.5, "overagePer1k": 24 },
+            { "name": "Team (50,000 tasks)", "maxUnits": 50000, "monthlyUsd": 448.5, "overagePer1k": 14 },
+            { "name": "Team (100,000 tasks)", "maxUnits": 100000, "monthlyUsd": 733.5, "overagePer1k": 11 },
+            { "name": "Company (250,000+ tasks)", "maxUnits": 250000, "monthlyUsd": 1498.5, "overagePer1k": 8 }
+          ],
+          "pros": ["7,000+ native SaaS integrations", "Non-technical UI"],
+          "cons": ["Costs spike sharply past 5,000 tasks/mo", "Polling triggers count smoothly, but loops multiply task burn"]
+        },
+        {
+          "id": "make",
+          "name": "Make.com",
+          "affiliateKey": "make",
+          "badge": "Best Visual Cloud Builder",
+          "billingNote": "Charged per module operation (including routers & checks)",
+          "annualDiscount": 0.15,
+          "seatCost": 0,
+          "includedSeats": 5,
+          "tiers": [
+            { "name": "Free (1,000 ops)", "maxUnits": 1000, "monthlyUsd": 0, "overagePer1k": 0 },
+            { "name": "Core (10,000 ops)", "maxUnits": 10000, "monthlyUsd": 10.59, "overagePer1k": 1.2 },
+            { "name": "Pro (40,000 ops)", "maxUnits": 40000, "monthlyUsd": 34.12, "overagePer1k": 1.0 },
+            { "name": "Teams (150,000 ops)", "maxUnits": 150000, "monthlyUsd": 105.88, "overagePer1k": 0.85 },
+            { "name": "Teams (300,000 ops)", "maxUnits": 300000, "monthlyUsd": 198.0, "overagePer1k": 0.75 }
+          ],
+          "pros": ["Visual canvas with rich JSON branching", "5x-8x cheaper than Zapier at mid-volume"],
+          "cons": ["Every module step counts as 1 operation", "Data transfer limits on lower plans"]
+        },
+        {
+          "id": "n8n-cloud",
+          "name": "n8n Cloud",
+          "affiliateKey": "n8n_cloud",
+          "badge": "Pay Per Workflow Run",
+          "billingNote": "Charged per full workflow execution — NOT per individual step!",
+          "annualDiscount": 0.17,
+          "seatCost": 0,
+          "includedSeats": 10,
+          "tiers": [
+            { "name": "Starter (2,500 full workflow runs ~25k steps)", "maxUnits": 25000, "monthlyUsd": 24, "overagePer1k": 1.1 },
+            { "name": "Pro (10,000 full runs ~100k steps)", "maxUnits": 100000, "monthlyUsd": 60, "overagePer1k": 0.7 },
+            { "name": "Pro Scale (50,000 full runs ~500k steps)", "maxUnits": 500000, "monthlyUsd": 180, "overagePer1k": 0.5 }
+          ],
+          "pros": ["200-step AI agent run still counts as just 1 execution", "Zero server maintenance", "Native LangChain & MCP nodes"],
+          "cons": ["Higher base floor than Make Core for tiny single-step tasks"]
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "SEO & Competitor Intelligence Suites",
+      "shortName": "SEO Suites",
+      "primaryUnit": "Tracked Keywords",
+      "unitLabel": "keywords",
+      "sliderMin": 250,
+      "sliderMax": 5000,
+      "sliderStep": 250,
+      "sliderDefault": 1000,
+      "secondaryUnit": "Team Users",
+      "secondaryMin": 1,
+      "secondaryMax": 8,
+      "secondaryDefault": 2,
+      "vaultPitch": "Pair your SEO data with our Automated Competitor Pricing & SERP Weekly Brief n8n Blueprint — turn raw rank shifts into instant client/team action items.",
+      "tools": [
+        {
+          "id": "semrush",
+          "name": "Semrush",
+          "affiliateKey": "semrush",
+          "badge": "Agency Standard",
+          "billingNote": "Base plan includes 1 user; extra seats billed per additional user",
+          "annualDiscount": 0.17,
+          "seatCost": 45,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Pro (500 keywords)", "maxUnits": 500, "monthlyUsd": 139.95, "overagePer1k": 0 },
+            { "name": "Guru (1,500 keywords)", "maxUnits": 1500, "monthlyUsd": 249.95, "overagePer1k": 0 },
+            { "name": "Business (5,000 keywords)", "maxUnits": 5000, "monthlyUsd": 499.95, "overagePer1k": 0 }
+          ],
+          "pros": ["Deepest PPC + organic keyword gap database", "Historical rank & AI Overview tracking", "14-day full Pro free trial via partner link"],
+          "cons": ["Extra user seats add $45-$80/mo each"]
+        },
+        {
+          "id": "ahrefs",
+          "name": "Ahrefs",
+          "affiliateKey": null,
+          "badge": "Backlink Index Leader",
+          "billingNote": "Credit-based report limits + extra seat fees",
+          "annualDiscount": 0.16,
+          "seatCost": 50,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Lite (750 keywords)", "maxUnits": 750, "monthlyUsd": 129, "overagePer1k": 0 },
+            { "name": "Standard (2,000 keywords)", "maxUnits": 2000, "monthlyUsd": 249, "overagePer1k": 0 },
+            { "name": "Advanced (5,000 keywords)", "maxUnits": 5000, "monthlyUsd": 449, "overagePer1k": 0 }
+          ],
+          "pros": ["Fastest live backlink crawler", "Clean Site Explorer UX"],
+          "cons": ["No free trial on standard tiers", "Power users hit monthly credit caps quickly"]
+        },
+        {
+          "id": "mangools",
+          "name": "Mangools (KWFinder Suite)",
+          "affiliateKey": "mangools",
+          "badge": "Best Indie Value",
+          "billingNote": "Daily tracked keywords across KWFinder + SERPWatcher",
+          "annualDiscount": 0.35,
+          "seatCost": 19,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Basic (200 daily keywords)", "maxUnits": 250, "monthlyUsd": 49, "overagePer1k": 0 },
+            { "name": "Premium (700 daily keywords)", "maxUnits": 1000, "monthlyUsd": 69, "overagePer1k": 0 },
+            { "name": "Agency (1,500+ daily keywords, 5 seats)", "maxUnits": 5000, "monthlyUsd": 129, "overagePer1k": 0 }
+          ],
+          "pros": ["70% cheaper than Semrush/Ahrefs for solo founders", "Dead-simple keyword difficulty accuracy"],
+          "cons": ["Smaller technical site audit & enterprise API depth"]
+        }
+      ]
+    },
+    {
+      "id": "ai-voice",
+      "name": "AI Voice & Text-to-Speech (TTS) Engines",
+      "shortName": "AI Voice & TTS",
+      "primaryUnit": "Generated Audio Minutes / Mo",
+      "unitLabel": "mins/mo",
+      "sliderMin": 30,
+      "sliderMax": 3000,
+      "sliderStep": 30,
+      "sliderDefault": 300,
+      "secondaryUnit": "Creator Seats",
+      "secondaryMin": 1,
+      "secondaryMax": 10,
+      "secondaryDefault": 1,
+      "vaultPitch": "Automating faceless YouTube, podcasts, or multilingual audio? Grab our Content-to-Audio Batch Pipeline blueprint inside the StackMeter AgentOps Vault.",
+      "tools": [
+        {
+          "id": "elevenlabs",
+          "name": "ElevenLabs",
+          "affiliateKey": "elevenlabs",
+          "badge": "Most Realistic Voices",
+          "billingNote": "~1,000 characters ≈ 1 minute of spoken audio",
+          "annualDiscount": 0.17,
+          "seatCost": 0,
+          "includedSeats": 3,
+          "tiers": [
+            { "name": "Starter (30 mins)", "maxUnits": 30, "monthlyUsd": 5, "overagePer1k": 300 },
+            { "name": "Creator (100 mins)", "maxUnits": 100, "monthlyUsd": 22, "overagePer1k": 300 },
+            { "name": "Pro (500 mins)", "maxUnits": 500, "monthlyUsd": 99, "overagePer1k": 240 },
+            { "name": "Scale (2,000 mins)", "maxUnits": 2000, "monthlyUsd": 330, "overagePer1k": 180 },
+            { "name": "Business (11,000 mins)", "maxUnits": 11000, "monthlyUsd": 1320, "overagePer1k": 120 }
+          ],
+          "pros": ["Unmatched emotional nuance & instant voice cloning", "29+ language dubbing studio"],
+          "cons": ["Overage per minute costs more than raw API alternatives at massive scale"]
+        },
+        {
+          "id": "openai-tts",
+          "name": "OpenAI TTS API (tts-1 / gpt-4o-mini-tts)",
+          "affiliateKey": null,
+          "badge": "Pure Pay-As-You-Go API",
+          "billingNote": "Pay strictly ~$0.015 per 1,000 chars (~$0.015/min standard, $0.03/min HD)",
+          "annualDiscount": 0,
+          "seatCost": 0,
+          "includedSeats": 99,
+          "tiers": [
+            { "name": "Usage Tier (Up to 500 mins @ $0.02/min avg)", "maxUnits": 500, "monthlyUsd": 10, "overagePer1k": 20 },
+            { "name": "Usage Tier (Up to 1,500 mins)", "maxUnits": 1500, "monthlyUsd": 30, "overagePer1k": 20 },
+            { "name": "Usage Tier (Up to 3,000 mins)", "maxUnits": 3000, "monthlyUsd": 60, "overagePer1k": 20 }
+          ],
+          "pros": ["Ultra-cheap API usage", "Zero monthly subscription commitment"],
+          "cons": ["No built-in timeline studio UI", "No custom voice cloning for your own voice"]
+        },
+        {
+          "id": "murf",
+          "name": "Murf AI Studio",
+          "affiliateKey": "murf",
+          "badge": "Best Team Timeline Editor",
+          "billingNote": "Billed per user seat with pooled annual voice generation hours",
+          "annualDiscount": 0.33,
+          "seatCost": 29,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Creator (120 mins/mo avg)", "maxUnits": 120, "monthlyUsd": 29, "overagePer1k": 250 },
+            { "name": "Business (400 mins/mo avg)", "maxUnits": 400, "monthlyUsd": 99, "overagePer1k": 220 },
+            { "name": "Enterprise (Unlimited Studio mins)", "maxUnits": 5000, "monthlyUsd": 299, "overagePer1k": 0 }
+          ],
+          "pros": ["Slide & video sync timeline built right into browser", "Commercial rights included"],
+          "cons": ["Per-seat billing scales up for larger teams"]
+        }
+      ]
+    },
+    {
+      "id": "ai-video",
+      "name": "AI Avatar & Spokesperson Video Platforms",
+      "shortName": "AI Video",
+      "primaryUnit": "Exported Video Minutes / Mo",
+      "unitLabel": "video mins/mo",
+      "sliderMin": 10,
+      "sliderMax": 240,
+      "sliderStep": 10,
+      "sliderDefault": 40,
+      "secondaryUnit": "Editor Seats",
+      "secondaryMin": 1,
+      "secondaryMax": 5,
+      "secondaryDefault": 1,
+      "vaultPitch": "Connect HeyGen or Synthesia webhooks directly to your CRM & YouTube publishing pipeline with our AgentOps Automation Vault.",
+      "tools": [
+        {
+          "id": "heygen",
+          "name": "HeyGen",
+          "affiliateKey": "heygen",
+          "badge": "Best Lip-Sync & Translation",
+          "billingNote": "Creator plan now supports generous video exports up to 30-min lengths",
+          "annualDiscount": 0.2,
+          "seatCost": 29,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Creator (Up to ~60 mins practical studio use)", "maxUnits": 60, "monthlyUsd": 29, "overagePer1k": 500 },
+            { "name": "Team (2 seats included, ~150 mins)", "maxUnits": 150, "monthlyUsd": 89, "overagePer1k": 450 },
+            { "name": "Scale / API Pro (240+ mins)", "maxUnits": 300, "monthlyUsd": 249, "overagePer1k": 400 }
+          ],
+          "pros": ["Best-in-class custom avatar realism & 1-click video localization", "Fast rendering"],
+          "cons": ["4K export & brand kit locked to higher tiers"]
+        },
+        {
+          "id": "synthesia",
+          "name": "Synthesia",
+          "affiliateKey": "synthesia",
+          "badge": "Enterprise L&D Standard",
+          "billingNote": "Strict annual/monthly minute allotments",
+          "annualDiscount": 0.25,
+          "seatCost": 45,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Starter (10 mins/mo)", "maxUnits": 10, "monthlyUsd": 29, "overagePer1k": 2500 },
+            { "name": "Creator (30 mins/mo)", "maxUnits": 30, "monthlyUsd": 89, "overagePer1k": 2200 },
+            { "name": "Enterprise (240+ mins/mo)", "maxUnits": 300, "monthlyUsd": 350, "overagePer1k": 1200 }
+          ],
+          "pros": ["SOC2 compliant enterprise training templates", "SCORM export for corporate LMS"],
+          "cons": ["Strict minute caps on Starter & Creator tiers"]
+        }
+      ]
+    },
+    {
+      "id": "cloud-hosting",
+      "name": "Frontend Cloud, Bandwidth & VPS Hosting",
+      "shortName": "Cloud & Hosting",
+      "primaryUnit": "Monthly Bandwidth (GB)",
+      "unitLabel": "GB/mo",
+      "sliderMin": 100,
+      "sliderMax": 5000,
+      "sliderStep": 100,
+      "sliderDefault": 1500,
+      "secondaryUnit": "Developer Seats",
+      "secondaryMin": 1,
+      "secondaryMax": 12,
+      "secondaryDefault": 3,
+      "vaultPitch": "Stop paying surprise bandwidth & serverless bills. Our Vault includes an automated Cloud Billing Anomaly & Uptime Guardian workflow.",
+      "tools": [
+        {
+          "id": "cloudflare-pages",
+          "name": "Cloudflare Pages + Workers",
+          "affiliateKey": null,
+          "badge": "$0 Unlimited Bandwidth",
+          "billingNote": "Zero egress bandwidth fees + $5/mo Workers Paid base",
+          "annualDiscount": 0,
+          "seatCost": 0,
+          "includedSeats": 50,
+          "tiers": [
+            { "name": "Free Static + Workers Free", "maxUnits": 500, "monthlyUsd": 0, "overagePer1k": 0 },
+            { "name": "Workers Paid ($5 flat, zero bandwidth fee)", "maxUnits": 10000, "monthlyUsd": 5, "overagePer1k": 0 }
+          ],
+          "pros": ["$0 egress bandwidth bills even during viral traffic spikes", "No per-seat developer tax"],
+          "cons": ["Edge runtime requires Workers compatibility vs full Node VM"]
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel Pro",
+          "affiliateKey": null,
+          "badge": "Zero-Config Next.js DX",
+          "billingNote": "$20/mo per team member + $0.15/GB fast data transfer past 1 TB",
+          "annualDiscount": 0,
+          "seatCost": 20,
+          "includedSeats": 1,
+          "tiers": [
+            { "name": "Pro (1,000 GB included + $150/TB overage)", "maxUnits": 1000, "monthlyUsd": 20, "overagePer1k": 150 }
+          ],
+          "pros": ["Best preview deployments & Next.js edge DX"],
+          "cons": ["$20/seat/mo + bandwidth overages add up rapidly past 1 TB"]
+        },
+        {
+          "id": "digitalocean",
+          "name": "DigitalOcean Droplets",
+          "affiliateKey": "digitalocean",
+          "badge": "$200 Free Credit",
+          "billingNote": "Generous pooled outbound bandwidth included per Droplet",
+          "annualDiscount": 0,
+          "seatCost": 0,
+          "includedSeats": 25,
+          "tiers": [
+            { "name": "Basic 2GB Droplet (2,000 GB transfer)", "maxUnits": 2000, "monthlyUsd": 12, "overagePer1k": 10 },
+            { "name": "Premium 4GB Droplet (4,000 GB transfer)", "maxUnits": 4000, "monthlyUsd": 24, "overagePer1k": 10 },
+            { "name": "Premium 8GB Droplet (5,000+ GB transfer)", "maxUnits": 6000, "monthlyUsd": 48, "overagePer1k": 10 }
+          ],
+          "pros": ["Only $0.01/GB overage ($10/TB vs $150/TB)", "Predictable VM compute + $200 starter credit"],
+          "cons": ["Requires Docker/Coolify or App Platform setup"]
+        },
+        {
+          "id": "hostinger-vps",
+          "name": "Hostinger KVM Cloud VPS",
+          "affiliateKey": "hostinger",
+          "badge": "Best Budget KVM",
+          "billingNote": "4 TB to 32 TB monthly bandwidth included out-of-the-box",
+          "annualDiscount": 0.2,
+          "seatCost": 0,
+          "includedSeats": 20,
+          "tiers": [
+            { "name": "KVM 1 (4,000 GB bandwidth)", "maxUnits": 4000, "monthlyUsd": 5.99, "overagePer1k": 0 },
+            { "name": "KVM 2 (8,000 GB bandwidth)", "maxUnits": 8000, "monthlyUsd": 8.99, "overagePer1k": 0 }
+          ],
+          "pros": ["Massive 4-8 TB bandwidth at under $9/mo", "Pre-built Coolify, Docker & n8n OS templates"],
+          "cons": ["Single-region VPS unless paired with free Cloudflare CDN"]
+        }
+      ]
+    },
+    {
+      "id": "newsletter-data",
+      "name": "Newsletter Platforms & Web Data Extraction",
+      "shortName": "Newsletter & Scraping",
+      "primaryUnit": "Active Subscribers",
+      "unitLabel": "subscribers",
+      "sliderMin": 1000,
+      "sliderMax": 50000,
+      "sliderStep": 1000,
+      "sliderDefault": 10000,
+      "secondaryUnit": "Paid Monthly Sub Revenue ($100s)",
+      "secondaryMin": 0,
+      "secondaryMax": 50,
+      "secondaryDefault": 10,
+      "secondaryIsHundredUsd": true,
+      "vaultPitch": "Automate your entire weekly curated newsletter (RSS + Reddit + AI summary -> beehiiv draft) using Blueprint #04 in our AgentOps Vault.",
+      "tools": [
+        {
+          "id": "beehiiv",
+          "name": "beehiiv",
+          "affiliateKey": "beehiiv",
+          "badge": "0% Revenue Cut",
+          "billingNote": "0% platform fee on paid subscriptions + built-in Ad Network monetization",
+          "annualDiscount": 0.15,
+          "seatCost": 0,
+          "includedSeats": 3,
+          "revSharePct": 0,
+          "tiers": [
+            { "name": "Launch (Up to 2,500 subs)", "maxUnits": 2500, "monthlyUsd": 0, "overagePer1k": 0 },
+            { "name": "Scale (Up to 10,000 subs)", "maxUnits": 10000, "monthlyUsd": 43, "overagePer1k": 0 },
+            { "name": "Scale (Up to 25,000 subs)", "maxUnits": 25000, "monthlyUsd": 109, "overagePer1k": 0 },
+            { "name": "Scale (Up to 50,000 subs)", "maxUnits": 50000, "monthlyUsd": 189, "overagePer1k": 0 }
+          ],
+          "pros": ["Takes 0% of your paid subscription revenue", "Built-in Boosts & Ad Network pays you per subscriber"],
+          "cons": ["Fixed monthly SaaS fee past 2,500 subscribers"]
+        },
+        {
+          "id": "substack",
+          "name": "Substack",
+          "affiliateKey": null,
+          "badge": "10% Lifetime Revenue Cut",
+          "billingNote": "$0 base fee for free lists, but charges a permanent 10% platform fee on all paid subscriptions",
+          "annualDiscount": 0,
+          "seatCost": 0,
+          "includedSeats": 5,
+          "revSharePct": 0.1,
+          "tiers": [
+            { "name": "Standard (10% of all paid subscriber revenue)", "maxUnits": 100000, "monthlyUsd": 0, "overagePer1k": 0 }
+          ],
+          "pros": ["$0 if you never charge for subscriptions", "Built-in Substack Notes discovery"],
+          "cons": ["At $2,000/mo paid revenue, Substack takes $200/mo ($2,400/yr!) vs beehiiv $43/mo"]
+        },
+        {
+          "id": "kit-convertkit",
+          "name": "Kit (ConvertKit)",
+          "affiliateKey": null,
+          "badge": "Advanced Email Sequences",
+          "billingNote": "Free up to 10k subs (1 sequence), Creator plan required for full automations",
+          "annualDiscount": 0.17,
+          "seatCost": 0,
+          "includedSeats": 2,
+          "revSharePct": 0.035,
+          "tiers": [
+            { "name": "Creator (Up to 3,000 subs)", "maxUnits": 3000, "monthlyUsd": 59, "overagePer1k": 0 },
+            { "name": "Creator (Up to 10,000 subs)", "maxUnits": 10000, "monthlyUsd": 119, "overagePer1k": 0 },
+            { "name": "Creator (Up to 25,000 subs)", "maxUnits": 25000, "monthlyUsd": 199, "overagePer1k": 0 },
+            { "name": "Creator (Up to 50,000 subs)", "maxUnits": 50000, "monthlyUsd": 319, "overagePer1k": 0 }
+          ],
+          "pros": ["Visual tag-based drip sequences", "Creator Network cross-promotions"],
+          "cons": ["Significantly pricier than beehiiv at 10k-50k subscribers"]
+        }
+      ]
+    },
+    {
+      "id": "web-scraping",
+      "name": "Web Scraping, RAG Markdown & MCP Data APIs",
+      "shortName": "Scraping & RAG Data",
+      "primaryUnit": "Scraped Pages / Month",
+      "unitLabel": "pages/mo",
+      "sliderMin": 5000,
+      "sliderMax": 500000,
+      "sliderStep": 5000,
+      "sliderDefault": 50000,
+      "secondaryUnit": "Concurrent Jobs",
+      "secondaryMin": 1,
+      "secondaryMax": 20,
+      "secondaryDefault": 5,
+      "vaultPitch": "Turn raw scraped web pages into automated competitor price alerts and RAG vector updates using Blueprints #01 and #07 in our AgentOps Vault.",
+      "tools": [
+        {
+          "id": "apify",
+          "name": "Apify Cloud & MCP Store",
+          "affiliateKey": "apify",
+          "badge": "Best AI Agent & MCP Ecosystem",
+          "billingNote": "$5/mo free compute credits included; Starter $39/mo covers ~40k-80k standard pages",
+          "annualDiscount": 0.1,
+          "seatCost": 0,
+          "includedSeats": 5,
+          "tiers": [
+            { "name": "Free ($5 credits ~8,000 pages)", "maxUnits": 8000, "monthlyUsd": 0, "overagePer1k": 0.6 },
+            { "name": "Starter (~65,000 pages)", "maxUnits": 65000, "monthlyUsd": 39, "overagePer1k": 0.55 },
+            { "name": "Scale (~350,000 pages)", "maxUnits": 350000, "monthlyUsd": 199, "overagePer1k": 0.48 },
+            { "name": "Business (~900,000 pages)", "maxUnits": 900000, "monthlyUsd": 499, "overagePer1k": 0.42 }
+          ],
+          "pros": ["3,000+ ready Actors & native Claude/Cursor MCP Server", "Residential proxies + headless Playwright managed"],
+          "cons": ["Heavy browser rendering burns compute units faster than raw HTTP"]
+        },
+        {
+          "id": "firecrawl",
+          "name": "Firecrawl (LLM Markdown API)",
+          "affiliateKey": null,
+          "badge": "Cleanest RAG Output",
+          "billingNote": "1 credit per standard scraped markdown page",
+          "annualDiscount": 0.16,
+          "seatCost": 0,
+          "includedSeats": 5,
+          "tiers": [
+            { "name": "Hobby (3,000 pages/mo)", "maxUnits": 3000, "monthlyUsd": 16, "overagePer1k": 6 },
+            { "name": "Standard (100,000 pages/mo)", "maxUnits": 100000, "monthlyUsd": 83, "overagePer1k": 1.0 },
+            { "name": "Growth (500,000 pages/mo)", "maxUnits": 500000, "monthlyUsd": 333, "overagePer1k": 0.75 }
+          ],
+          "pros": ["Outputs clean LLM-ready Markdown & structured JSON extraction"],
+          "cons": ["Gap between 3k Hobby ($16) and 100k Standard ($83)"]
+        },
+        {
+          "id": "crawlee-vps",
+          "name": "Self-Hosted Crawlee (Hostinger VPS)",
+          "affiliateKey": "hostinger",
+          "badge": "Lowest Compute Cost",
+          "billingNote": "Open-source Crawlee Node/Python framework on dedicated KVM VPS",
+          "annualDiscount": 0.2,
+          "seatCost": 0,
+          "includedSeats": 99,
+          "tiers": [
+            { "name": "KVM 2 VPS (4GB RAM, up to 200k HTTP/light pages)", "maxUnits": 200000, "monthlyUsd": 8.99, "overagePer1k": 0.05 },
+            { "name": "KVM 4 VPS (16GB RAM, 500k+ Playwright pages)", "maxUnits": 600000, "monthlyUsd": 15.99, "overagePer1k": 0.05 }
+          ],
+          "pros": ["Save 85%+ at high crawl volumes", "Built by the Apify team (100% open-source MIT/Apache)"],
+          "cons": ["Must bring your own rotating proxies for Cloudflare-protected sites"]
+        }
+      ]
+    }
+  ]
+}
